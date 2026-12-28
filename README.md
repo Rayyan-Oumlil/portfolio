@@ -2,6 +2,8 @@
 
 Personal site: **[rayyanoumlil.com](https://rayyanoumlil.com)**. Single page, bilingual (EN / FR), built phone-first.
 
+![Home page of the portfolio](docs/screenshot.png)
+
 ## What's in it
 
 | Section | What it does |
