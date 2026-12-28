@@ -32,6 +32,20 @@ const PROJECTS: {
     ],
   },
   {
+    tag: "Generative UI · Solo",
+    title: "Keepup",
+    host: "localhost:3210",
+    shots: [
+      { src: "/projects/keepup-studio.webp", alt: "Keepup studio: a generated sales dashboard, the history of changes and the box for the next request" },
+      { src: "/projects/keepup-code.webp", alt: "Keepup code view: the React source of the generated screen" },
+    ],
+    headline: "Describe a screen, watch it draw",
+    line: "Type or talk, click any part to change it, then export a React project that builds.",
+    chips: ["Next.js", "Streaming UI", "Sandboxed preview", "React export"],
+    proof: "First change in under 3 s (median)",
+    links: [{ label: "GitHub", href: "https://github.com/Rayyan-Oumlil/keepup" }],
+  },
+  {
     tag: "Open source · PyPI",
     title: "agent-jit",
     host: "pypi.org/project/agent-jit-runtime",
@@ -63,6 +77,16 @@ const PROJECTS: {
     chips: ["Greeks", "Race-free under ThreadSanitizer"],
     proof: "3.67× speedup on 4 cores",
     links: [{ label: "GitHub", href: "https://github.com/Rayyan-Oumlil/RiskEngine-CPP" }],
+  },
+  {
+    tag: "Mobile · Flutter",
+    title: "Quintette",
+    host: "ios · android · web",
+    shots: [{ src: "/projects/quintette-screens.webp", alt: "Quintette on a phone: welcome, choosing a time for the week, the invitation to a table and the group chat" }],
+    headline: "Five or six students, one table",
+    line: "Weekly matching into small groups at a public place, in French and English. Built, not yet launched.",
+    chips: ["Flutter", "Supabase", "PostgreSQL RLS", "FR / EN"],
+    links: [{ label: "GitHub", href: "https://github.com/Rayyan-Oumlil/Quintette" }],
   },
   {
     tag: "Datathon 2025",
