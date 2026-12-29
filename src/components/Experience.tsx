@@ -16,7 +16,7 @@ const ROLES = [
   {
     id: "nbc",
     org: "National Bank of Canada",
-    role: "Full-Stack Software Engineer Intern",
+    role: "Full-Stack Software Engineer (Part-time)",
     dates: "Apr 2026 — Present",
     place: "Montréal · Capital Markets IT",
     start: 7,

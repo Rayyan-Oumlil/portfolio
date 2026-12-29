@@ -187,8 +187,8 @@ const Hero = () => {
         <HeroName />
         <p className="hero-tagline">
           {t(
-            "Full-stack engineer building AI systems. Currently an intern at National Bank of Canada.",
-            "Ingénieur full-stack qui construit des systèmes IA. Actuellement stagiaire à la Banque Nationale du Canada."
+            "Full-stack engineer building AI systems. Currently a part-time engineer at National Bank of Canada.",
+            "Ingénieur full-stack qui construit des systèmes IA. Actuellement ingénieur à temps partiel à la Banque Nationale du Canada."
           )}
         </p>
 

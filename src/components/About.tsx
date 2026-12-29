@@ -6,7 +6,7 @@ const NOW_CARDS = [
   {
     k: { en: "Working", fr: "Travaille" },
     a: "National Bank of Canada",
-    b: { en: "Full-Stack Software Engineer Intern", fr: "Stagiaire développeur full-stack" },
+    b: { en: "Part-time Full-Stack Software Engineer", fr: "Développeur full-stack à temps partiel" },
   },
   {
     k: { en: "Building", fr: "Construit" },
@@ -21,8 +21,8 @@ const NOW_CARDS = [
 ];
 
 const LEAD = {
-  en: "I'm a computer science student at Université de Montréal and a full-stack software engineer intern at National Bank of Canada. I build AI agents and the platforms around them, from enterprise gateways to hackathon prototypes.",
-  fr: "Je suis étudiant en informatique à l'Université de Montréal et stagiaire développeur full-stack à la Banque Nationale du Canada. Je construis des agents IA et les plateformes autour, des passerelles d'entreprise aux prototypes de hackathon.",
+  en: "I'm a computer science student at Université de Montréal and a part-time full-stack software engineer at National Bank of Canada. I build AI agents and the platforms around them, from enterprise gateways to hackathon prototypes.",
+  fr: "Je suis étudiant en informatique à l'Université de Montréal et développeur full-stack à temps partiel à la Banque Nationale du Canada. Je construis des agents IA et les plateformes autour, des passerelles d'entreprise aux prototypes de hackathon.",
 };
 
 const About = () => {
