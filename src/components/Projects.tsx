@@ -230,7 +230,9 @@ const Projects = () => {
         .fromTo(root.querySelectorAll(".pmedia-view img"), { xPercent: -5 }, { xPercent: 5 }, 0);
 
       const cards = Array.from(root.querySelectorAll<HTMLElement>(".pcard"));
-      const onFocus = (i: number) => () => {
+      // Keyboard only: scrolling on a mouse press would move the card away before the click lands.
+      const onFocus = (i: number) => (e: FocusEvent) => {
+        if (!(e.target as Element).matches(":focus-visible")) return;
         const st = tl.scrollTrigger;
         if (!st) return;
         window.scrollTo({ top: st.start + (st.end - st.start) * (i / Math.max(1, cards.length - 1)) });
