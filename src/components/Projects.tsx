@@ -70,7 +70,7 @@ const PROJECTS: {
     tag: "C++ · Quant",
     title: "RiskEngine-CPP",
     host: "risk.rayyanoumlil.com",
-    shots: [{ src: "/projects/riskengine-demo.webp", video: "/projects/riskengine-demo.mp4", alt: "The live site: dragging the volatility slider moves the option price under three models" }],
+    shots: [{ src: "/projects/riskengine-demo.webp", video: "/projects/riskengine-demo.mp4", alt: "The live pricer: raising the volatility, then pricing an American put" }],
     headline: "Options pricing & risk in C++",
     line: "Black-Scholes, binomial and Monte Carlo, with VaR and stress tests on the 2008 and 2020 crashes.",
     chips: ["Greeks", "Race-free under ThreadSanitizer"],
