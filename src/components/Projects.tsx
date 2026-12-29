@@ -135,11 +135,11 @@ const PROJECTS: {
     tag: "Computer vision",
     title: "Emotion Detection",
     host: "emotion.rayyanoumlil.com",
-    shots: [{ src: "/projects/emotion-demo.webp", video: "/projects/emotion-demo.mp4", alt: "A recorded run of the model, with a drawn face standing in for the webcam picture" }, { src: "/projects/emotion-confusion.webp", alt: "Confusion matrix of the emotion classifier on the test set" }],
+    shots: [{ src: "/projects/emotion-demo.webp", video: "/projects/emotion-demo.webm", alt: "A recorded run of the model, with a drawn face standing in for the webcam picture" }, { src: "/projects/emotion-confusion.webp", alt: "Confusion matrix of the emotion classifier on the test set" }],
     headline: "Real-time emotion detection",
     line: "A CNN trained on FER2013 classifies seven emotions from a webcam, in a desktop GUI or live in the browser.",
     chips: ["PyTorch", "OpenCV", "FastAPI"],
-    links: [{ label: "Live", href: "https://emotion.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/EmotionDetectionSystem" }],
+    links: [{ label: "Live", href: "https://emotion.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/emotion-detection" }],
   },
 ];
 
