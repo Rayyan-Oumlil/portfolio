@@ -1,8 +1,13 @@
-const Footer = () => (
-  <footer className="site-footer">
-    <span>© 2026 Rayyan Oumlil · Built in Montréal</span>
-    <span>Last deploy 2026.12.05</span>
-  </footer>
-);
+import { useLang } from "../context/LanguageContext";
+
+const Footer = () => {
+  const { t } = useLang();
+  return (
+    <footer className="site-footer">
+      <span>© {new Date().getFullYear()} Rayyan Oumlil · {t("Built in Montréal", "Fait à Montréal")}</span>
+      <span>{t("Last deploy", "Mis en ligne le")} {__BUILD_DATE__}</span>
+    </footer>
+  );
+};
 
 export default Footer;

@@ -1,12 +1,16 @@
 import { useEffect, useRef } from "react";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "../lib/motion";
 import { CERTS } from "../lib/certs";
+import { useLang } from "../context/LanguageContext";
+
+const CTA_FR: Record<string, string> = { Certificate: "Certificat", Badge: "Badge", Award: "Prix" };
 
 /**
  * A stacked deck of credentials. Hover lifts one card and parts the others;
  * a holographic sheen follows the cursor.
  */
 const CertDeck = () => {
+  const { t } = useLang();
   const deckRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -88,7 +92,7 @@ const CertDeck = () => {
             </div>
             <div className="ccard-name">{c.name}</div>
             {c.sub && <div className="ccard-sub">{c.sub}</div>}
-            {c.url && <div className="ccard-cta">{c.cta} ↗</div>}
+            {c.url && <div className="ccard-cta">{CTA_FR[c.cta ?? ""] ? t(c.cta!, CTA_FR[c.cta!]) : c.cta} ↗</div>}
           </>
         );
         return c.url ? (

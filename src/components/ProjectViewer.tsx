@@ -1,14 +1,16 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import { useLang, type Pair } from "../context/LanguageContext";
 import { gsap, prefersReducedMotion } from "../lib/motion";
 import { pauseScroll } from "../lib/scroll";
 
-export interface Shot { src: string; alt: string; video?: string }
+export interface Shot { src: string; alt: Pair; video?: string }
 
 /** Full-screen gallery for a project's screenshots. Esc closes, arrows page. */
 const ProjectViewer = ({
   title, shots, index, onIndex, onClose,
 }: { title: string; shots: Shot[]; index: number; onIndex: (i: number) => void; onClose: () => void }) => {
+  const { t, tr } = useLang();
   const root = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const prev = useRef<Element | null>(null);
@@ -51,7 +53,7 @@ const ProjectViewer = ({
       ref={root}
       role="dialog"
       aria-modal="true"
-      aria-label={`${title} screenshots`}
+      aria-label={t(`${title} screenshots`, `Captures de ${title}`)}
       onClick={(e) => { if (e.target === e.currentTarget || (e.target as HTMLElement).classList.contains("pv-stage")) onClose(); }}
       onTouchStart={(e) => { x0.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => {
@@ -62,21 +64,21 @@ const ProjectViewer = ({
       <div className="pv-top">
         <span className="pv-title">{title}</span>
         <span className="pv-count">{index + 1} / {shots.length}</span>
-        <button ref={closeBtn} className="pv-close" onClick={onClose} aria-label="Close">✕</button>
+        <button ref={closeBtn} className="pv-close" onClick={onClose} aria-label={t("Close", "Fermer")}>✕</button>
       </div>
       <div className="pv-stage">
         <div className="pv-frame">
           {shot.video
-            ? <video key={shot.video} src={shot.video} poster={shot.src} aria-label={shot.alt} controls autoPlay muted loop playsInline />
-            : <img key={shot.src} src={shot.src} alt={shot.alt} />}
+            ? <video key={shot.video} src={shot.video} poster={shot.src} aria-label={tr(shot.alt)} controls autoPlay muted loop playsInline />
+            : <img key={shot.src} src={shot.src} alt={tr(shot.alt)} />}
         </div>
       </div>
       <div className="pv-bottom">
-        <span>{shot.alt}</span>
+        <span>{tr(shot.alt)}</span>
         {shots.length > 1 && (
           <span className="pv-nav">
-            <button onClick={() => onIndex((index - 1 + shots.length) % shots.length)} aria-label="Previous">←</button>
-            <button onClick={() => onIndex((index + 1) % shots.length)} aria-label="Next">→</button>
+            <button onClick={() => onIndex((index - 1 + shots.length) % shots.length)} aria-label={t("Previous", "Précédent")}>←</button>
+            <button onClick={() => onIndex((index + 1) % shots.length)} aria-label={t("Next", "Suivant")}>→</button>
           </span>
         )}
       </div>

@@ -12,32 +12,32 @@ const CommandPalette = () => {
   const inputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const returnTo = useRef<HTMLElement | null>(null);
-  const { lang, setLang } = useLang();
+  const { lang, setLang, t } = useLang();
 
   const go = (id: string) => () => scrollToId(id);
   const ext = (href: string) => () => { window.open(href, "_blank", "noopener"); };
 
   const items: Item[] = useMemo(() => [
-    { id: "about", label: "About", hint: "go", run: go("about") },
-    { id: "work", label: "Experience", hint: "go", run: go("work") },
-    { id: "projects", label: "Projects", hint: "go", run: go("projects") },
-    { id: "awards", label: "Competitions", hint: "go", run: go("awards") },
-    { id: "skills", label: "Stack & certifications", hint: "go", run: go("skills") },
-    { id: "contact", label: "Contact", hint: "go", run: go("contact") },
-    { id: "github", label: "GitHub", hint: "open ↗", run: ext("https://github.com/Rayyan-Oumlil") },
-    { id: "linkedin", label: "LinkedIn", hint: "open ↗", run: ext("https://www.linkedin.com/in/rayyan-oumlil/") },
-    { id: "cv-en", label: "Résumé (EN)", hint: "pdf ↗", run: ext("/Rayyan_Oumlil_Resume_EN.pdf") },
+    { id: "about", label: t("About", "À propos"), hint: t("go", "aller"), run: go("about") },
+    { id: "work", label: t("Experience", "Expérience"), hint: t("go", "aller"), run: go("work") },
+    { id: "projects", label: t("Projects", "Projets"), hint: t("go", "aller"), run: go("projects") },
+    { id: "awards", label: t("Competitions", "Compétitions"), hint: t("go", "aller"), run: go("awards") },
+    { id: "skills", label: t("Stack & certifications", "Stack et certifications"), hint: t("go", "aller"), run: go("skills") },
+    { id: "contact", label: "Contact", hint: t("go", "aller"), run: go("contact") },
+    { id: "github", label: "GitHub", hint: t("open ↗", "ouvrir ↗"), run: ext("https://github.com/Rayyan-Oumlil") },
+    { id: "linkedin", label: "LinkedIn", hint: t("open ↗", "ouvrir ↗"), run: ext("https://www.linkedin.com/in/rayyan-oumlil/") },
+    { id: "cv-en", label: t("Résumé (EN)", "CV (EN)"), hint: "pdf ↗", run: ext("/Rayyan_Oumlil_Resume_EN.pdf") },
     { id: "cv-fr", label: "CV (FR)", hint: "pdf ↗", run: ext("/Rayyan_Oumlil_CV_FR.pdf") },
-    { id: "mail", label: "Email Rayyan", hint: "mailto", run: () => { window.location.href = "mailto:rayyanoumlil@gmail.com"; } },
+    { id: "mail", label: t("Email Rayyan", "Écrire à Rayyan"), hint: "mailto", run: () => { window.location.href = "mailto:rayyanoumlil@gmail.com"; } },
     { id: "lang", label: lang === "fr" ? "Switch to English" : "Passer en français", hint: "lang", run: () => setLang(lang === "fr" ? "en" : "fr") },
-  ], [lang, setLang]);
+  ], [lang, setLang, t]);
 
   const shown = items.filter((i) => i.label.toLowerCase().includes(q.trim().toLowerCase()));
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const t = e.target instanceof Element ? e.target : null;
-      const typing = t?.closest("input, textarea, select, [contenteditable]") || (t !== document.body && t?.closest("a, button, [tabindex]"));
+      const el = e.target instanceof Element ? e.target : null;
+      const typing = el?.closest("input, textarea, select, [contenteditable]") || (el !== document.body && el?.closest("a, button, [tabindex]"));
       if ((e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
         e.preventDefault();
         setOpen((o) => !o);
@@ -86,21 +86,21 @@ const CommandPalette = () => {
     <>
       {open && (
         <div className="cmdk-overlay" onMouseDown={() => setOpen(false)}>
-          <div className="cmdk" ref={panelRef} onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Command palette">
+          <div className="cmdk" ref={panelRef} onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={t("Command palette", "Palette de commandes")}>
             <input
               ref={inputRef}
               value={q}
               onChange={(e) => setQ(e.target.value)}
               onKeyDown={onInputKey}
-              placeholder="Type a command or search…"
-              aria-label="Search commands"
+              placeholder={t("Type a command or search…", "Tapez une commande ou cherchez…")}
+              aria-label={t("Search commands", "Chercher une commande")}
               role="combobox"
               aria-expanded="true"
               aria-controls="cmdk-list"
               aria-activedescendant={shown[sel] ? `cmdk-${shown[sel].id}` : undefined}
               spellCheck={false}
             />
-            <ul id="cmdk-list" role="listbox" aria-label="Commands" data-lenis-prevent>
+            <ul id="cmdk-list" role="listbox" aria-label={t("Commands", "Commandes")} data-lenis-prevent>
               {shown.map((it, i) => (
                 <li
                   key={it.id}
@@ -115,7 +115,7 @@ const CommandPalette = () => {
                   <small>{it.hint}</small>
                 </li>
               ))}
-              {shown.length === 0 && <li className="empty">No match</li>}
+              {shown.length === 0 && <li className="empty">{t("No match", "Aucun résultat")}</li>}
             </ul>
           </div>
         </div>

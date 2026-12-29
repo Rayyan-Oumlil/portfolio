@@ -1,147 +1,147 @@
 import { useEffect, useRef, useState } from "react";
-import { useLang } from "../context/LanguageContext";
+import { useLang, type Pair } from "../context/LanguageContext";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "../lib/motion";
 import ProjectViewer, { type Shot } from "./ProjectViewer";
 
 const PROJECTS: {
-  tag: string;
-  headline: string;
-  line: string;
+  tag: Pair;
+  headline: Pair;
+  line: Pair;
   chips: string[];
-  proof?: string;
+  proof?: Pair;
   host: string;
   shots: Shot[];
   title: string;
   links: { label: string; href: string }[];
 }[] = [
   {
-    tag: "B2B · Open source · Solo",
+    tag: ["B2B · Open source · Solo", "B2B · Open source · Solo"],
     title: "OpenProxyAI",
     host: "openproxyai.com",
     shots: [
-      { src: "/projects/openproxyai-console.webp", alt: "Admin console: the model registry, with data class, regions and retention per model" },
-      { src: "/projects/openproxyai-site.webp", alt: "openproxyai.com: an in-browser demo that stops a Social Security number before it reaches the model" },
+      { src: "/projects/openproxyai-console.webp", alt: ["Admin console: the model registry, with data class, regions and retention per model", "Console d'administration : le registre des modèles, avec classe de données, régions et rétention par modèle"] },
+      { src: "/projects/openproxyai-site.webp", alt: ["openproxyai.com: an in-browser demo that stops a Social Security number before it reaches the model", "openproxyai.com : une démo dans le navigateur qui bloque un numéro de sécurité sociale avant qu'il n'atteigne le modèle"] },
     ],
-    headline: "Enterprise LLM gateway",
-    line: "One governed API in front of OpenAI, Anthropic, Azure and Mistral. Built solo and open source.",
+    headline: ["Enterprise LLM gateway", "Passerelle LLM pour l'entreprise"],
+    line: ["One governed API in front of OpenAI, Anthropic, Azure and Mistral. Built solo and open source.", "Une seule API contrôlée devant OpenAI, Anthropic, Azure et Mistral. Construite en solo, open source."],
     chips: ["SSO & SCIM", "Team budgets", "Stripe billing", "MCP guardrails"],
     links: [
       { label: "Site", href: "https://openproxyai.com" },
-      { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/OpenProxyAI" },
+      { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/openproxyai" },
     ],
   },
   {
-    tag: "Generative UI · Solo",
+    tag: ["Generative UI · Solo", "UI générative · Solo"],
     title: "Keepup",
     host: "keepup.rayyanoumlil.com",
-    shots: [{ src: "/projects/keepup-demo.webp", video: "/projects/keepup-demo.mp4", alt: "Demo: a landing page is described, drawn on screen and then changed part by part" }, 
-      { src: "/projects/keepup-studio.webp", alt: "Keepup studio: a generated sales dashboard, the history of changes and the box for the next request" },
-      { src: "/projects/keepup-code.webp", alt: "Keepup code view: the React source of the generated screen" },
+    shots: [{ src: "/projects/keepup-demo.webp", video: "/projects/keepup-demo.mp4", alt: ["Demo: a landing page is described, drawn on screen and then changed part by part", "Démo : une page d'accueil est décrite, dessinée à l'écran, puis modifiée partie par partie"] }, 
+      { src: "/projects/keepup-studio.webp", alt: ["Keepup studio: a generated sales dashboard, the history of changes and the box for the next request", "Studio Keepup : un tableau de bord généré, l'historique des changements et la zone pour la prochaine demande"] },
+      { src: "/projects/keepup-code.webp", alt: ["Keepup code view: the React source of the generated screen", "Vue code de Keepup : la source React de l'écran généré"] },
     ],
-    headline: "Describe a screen, watch it draw",
-    line: "Type or talk, click any part to change it, then export a React project that builds.",
+    headline: ["Describe a screen, watch it draw", "Décrivez un écran, regardez-le se dessiner"],
+    line: ["Type or talk, click any part to change it, then export a React project that builds.", "Écrivez ou parlez, cliquez sur une partie pour la changer, puis exportez un projet React qui compile."],
     chips: ["Next.js", "Streaming UI", "Sandboxed preview", "React export"],
-    proof: "First change in under 3 s (median)",
-    links: [{ label: "GitHub", href: "https://github.com/Rayyan-Oumlil/keepup" }],
+    proof: ["First change in under 3 s (median)", "Première modification en moins de 3 s (médiane)"],
+    links: [{ label: "Live", href: "https://keepup.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/keepup" }],
   },
   {
-    tag: "Open source · PyPI",
+    tag: ["Open source · PyPI", "Open source · PyPI"],
     title: "agent-jit",
     host: "pypi.org/project/agent-jit-runtime",
-    shots: [{ src: "/projects/agent-jit-demo.webp", video: "/projects/agent-jit-demo.mp4", alt: "The toy demo: two runs with the model, a compiled run with no model calls, then fallbacks" }],
-    headline: "Compiles LLM agents into code",
-    line: "Repeated tool-call traces become guarded Python, with fallback to the agent when something drifts.",
+    shots: [{ src: "/projects/agent-jit-demo.webp", video: "/projects/agent-jit-demo.mp4", alt: ["The toy demo: two runs with the model, a compiled run with no model calls, then fallbacks", "La petite démo : deux exécutions avec le modèle, une exécution compilée sans appel au modèle, puis les replis"] }],
+    headline: ["Compiles LLM agents into code", "Compile des agents LLM en code"],
+    line: ["Repeated tool-call traces become guarded Python, with fallback to the agent when something drifts.", "Les appels d'outils répétés deviennent du Python protégé, avec retour à l'agent dès que quelque chose dévie."],
     chips: ["Write-ahead journal", "Blocked 12/12 bad writes"],
-    proof: "~24% fewer tokens on Claude Haiku",
-    links: [{ label: "GitHub", href: "https://github.com/Rayyan-Oumlil/agent-jit" }],
+    proof: ["~24% fewer tokens on Claude Haiku", "~24 % de jetons en moins sur Claude Haiku"],
+    links: [{ label: "PyPI", href: "https://pypi.org/project/agent-jit-runtime/" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/agent-jit" }],
   },
   {
-    tag: "Datathon 2026 · Co-built",
+    tag: ["Datathon 2026 · Co-built", "Datathon 2026 · En équipe"],
     title: "Smart Finance Hub",
     host: "finance.rayyanoumlil.com",
-    shots: [{ src: "/projects/smartfinancehub-demo.webp", video: "/projects/smartfinancehub-demo.mp4", alt: "The live site: the simulated investing hub and its four tools" }],
-    headline: "An AI investor that can't invent numbers",
-    line: "An orchestrator plus seven subagents. Every figure comes from tested code, and replies with unsourced numbers are rejected.",
+    shots: [{ src: "/projects/smartfinancehub-demo.webp", video: "/projects/smartfinancehub-demo.mp4", alt: ["The live site: the simulated investing hub and its four tools", "Le site en ligne : l'espace d'investissement simulé et ses quatre outils"] }],
+    headline: ["An AI investor that can't invent numbers", "Un investisseur IA qui ne peut pas inventer de chiffres"],
+    line: ["An orchestrator plus seven subagents. Every figure comes from tested code, and replies with unsourced numbers are rejected.", "Un orchestrateur et sept sous-agents. Chaque chiffre vient de code testé, et toute réponse avec un chiffre sans source est rejetée."],
     chips: ["Bedrock Guardrail", "Undoable actions"],
-    proof: "PolyFinances Datathon finalist",
-    links: [{ label: "Live", href: "https://finance.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/Datathon2026-Next-Smart-Finance-Hub" }],
+    proof: ["PolyFinances Datathon finalist", "Finaliste du Datathon PolyFinances"],
+    links: [{ label: "Live", href: "https://finance.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/datathon2026-smart-finance-hub" }],
   },
   {
-    tag: "C++ · Quant",
+    tag: ["C++ · Quant", "C++ · Quant"],
     title: "RiskEngine-CPP",
     host: "risk.rayyanoumlil.com",
-    shots: [{ src: "/projects/riskengine-demo.webp", video: "/projects/riskengine-demo.mp4", alt: "The live pricer: raising the volatility, then pricing an American put" }],
-    headline: "Options pricing & risk in C++",
-    line: "Black-Scholes, binomial and Monte Carlo, with VaR and stress tests on the 2008 and 2020 crashes.",
+    shots: [{ src: "/projects/riskengine-demo.webp", video: "/projects/riskengine-demo.mp4", alt: ["The live pricer: raising the volatility, then pricing an American put", "Le calculateur en ligne : hausse de la volatilité, puis prix d'une option de vente américaine"] }],
+    headline: ["Options pricing & risk in C++", "Prix d'options et risque en C++"],
+    line: ["Black-Scholes, binomial and Monte Carlo, with VaR and stress tests on the 2008 and 2020 crashes.", "Black-Scholes, arbre binomial et Monte Carlo, avec VaR et tests de résistance sur les krachs de 2008 et 2020."],
     chips: ["Greeks", "Race-free under ThreadSanitizer"],
-    proof: "3.67× speedup on 4 cores",
-    links: [{ label: "Live", href: "https://risk.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/RiskEngine-CPP" }],
+    proof: ["3.67× speedup on 4 cores", "3,67× plus rapide sur 4 cœurs"],
+    links: [{ label: "Live", href: "https://risk.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/risk-engine-cpp" }],
   },
   {
-    tag: "Mobile · Flutter",
+    tag: ["Mobile · Flutter", "Mobile · Flutter"],
     title: "Quintette",
-    host: "ios · android · web",
-    shots: [{ src: "/projects/quintette-demo.webp", video: "/projects/quintette-demo.mp4", alt: "Demo on a phone: signing up, choosing a time and meeting the table" }, { src: "/projects/quintette-screens.webp", alt: "Quintette on a phone: welcome, choosing a time for the week, the invitation to a table and the group chat" }],
-    headline: "Five or six students, one table",
-    line: "Weekly matching into small groups at a public place, in French and English. Built, not yet launched.",
+    host: "quintette.rayyanoumlil.com",
+    shots: [{ src: "/projects/quintette-demo.webp", video: "/projects/quintette-demo.mp4", alt: ["Demo on a phone: signing up, choosing a time and meeting the table", "Démo sur téléphone : s'inscrire, choisir une heure et rencontrer la table"] }, { src: "/projects/quintette-screens.webp", alt: ["Quintette on a phone: welcome, choosing a time for the week, the invitation to a table and the group chat", "Quintette sur téléphone : accueil, choix d'une heure pour la semaine, invitation à une table et discussion de groupe"] }],
+    headline: ["Five or six students, one table", "Cinq ou six étudiants, une table"],
+    line: ["Weekly matching into small groups at a public place, in French and English. Built, not yet launched.", "Chaque semaine, de petits groupes formés autour d'un lieu public, en français et en anglais. Construit, pas encore lancé."],
     chips: ["Flutter", "Supabase", "PostgreSQL RLS", "FR / EN"],
-    links: [{ label: "GitHub", href: "https://github.com/Rayyan-Oumlil/Quintette" }],
+    links: [{ label: "Live", href: "https://quintette.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/quintette" }],
   },
   {
-    tag: "Multi-agent",
+    tag: ["Multi-agent", "Multi-agents"],
     title: "CustoFlow",
     host: "custoflow.rayyanoumlil.com",
-    shots: [{ src: "/projects/custoflow-demo.webp", video: "/projects/custoflow-demo.mp4", alt: "The live site: how a customer message travels through the agents" }, { src: "/projects/custoflow-dashboard.webp", alt: "Support dashboard: interactions, satisfaction and the five agents' workloads" }],
-    headline: "Support that answers in seconds",
-    line: "Five agents handle routing, memory and ticketing for customer queries.",
+    shots: [{ src: "/projects/custoflow-demo.webp", video: "/projects/custoflow-demo.mp4", alt: ["The live site: how a customer message travels through the agents", "Le site en ligne : le trajet d'un message client à travers les agents"] }, { src: "/projects/custoflow-dashboard.webp", alt: ["Support dashboard: interactions, satisfaction and the five agents' workloads", "Tableau de bord du support : interactions, satisfaction et charge des cinq agents"] }],
+    headline: ["Support that answers in seconds", "Un support qui répond en quelques secondes"],
+    line: ["Five agents handle routing, memory and ticketing for customer queries.", "Cinq agents gèrent l'aiguillage, la mémoire et les tickets des demandes clients."],
     chips: ["Google ADK", "FAISS"],
-    proof: "80%+ of queries automated",
+    proof: ["80%+ of queries automated", "Plus de 80 % des demandes automatisées"],
     links: [
       { label: "Live", href: "https://custoflow.rayyanoumlil.com" },
-      { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/CustoFlow" },
+      { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/custoflow" },
     ],
   },
   {
-    tag: "Full-stack · Course project",
+    tag: ["Full-stack · Course project", "Full-stack · Projet de cours"],
     title: "MaVille",
     host: "maville.rayyanoumlil.com",
     shots: [
-      { src: "/projects/maville-demo.webp", video: "/projects/maville-demo.webm", alt: "Demo: a resident reports a pothole, a contractor applies, the city approves and the resident sees the progress" },
-      { src: "/projects/maville-home.webp", alt: "MaVille first page: what the app does and one-click demo entry for each role" },
-      { src: "/projects/maville-staff.webp", alt: "City staff view: contractor applications to accept or refuse" },
+      { src: "/projects/maville-demo.webp", video: "/projects/maville-demo.webm", alt: ["Demo: a resident reports a pothole, a contractor applies, the city approves and the resident sees the progress", "Démo : un résident signale un nid-de-poule, un prestataire postule, la ville approuve et le résident suit l'avancement"] },
+      { src: "/projects/maville-home.webp", alt: ["MaVille first page: what the app does and one-click demo entry for each role", "Page d'accueil de MaVille : ce que fait l'app et un accès démo en un clic pour chaque rôle"] },
+      { src: "/projects/maville-staff.webp", alt: ["City staff view: contractor applications to accept or refuse", "Vue de la ville : candidatures des prestataires à accepter ou refuser"] },
     ],
-    headline: "Roadwork coordination for Montréal",
-    line: "Residents report problems, providers apply, city agents validate. Every report is tracked from the street to the repair.",
+    headline: ["Roadwork coordination for Montréal", "Coordination des travaux routiers à Montréal"],
+    line: ["Residents report problems, providers apply, city agents validate. Every report is tracked from the street to the repair.", "Les résidents signalent, les prestataires postulent, la ville valide. Chaque signalement est suivi de la rue à la réparation."],
     chips: ["Spring Boot", "Next.js", "PostgreSQL", "Docker"],
-    links: [{ label: "Live", href: "https://maville.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/MaVille-ift2255" }],
+    links: [{ label: "Live", href: "https://maville.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/ift2255-maville" }],
   },
   {
-    tag: "Microservices",
+    tag: ["Microservices", "Microservices"],
     title: "Taskify",
     host: "taskify.rayyanoumlil.com",
-    shots: [{ src: "/projects/taskify-demo.webp", video: "/projects/taskify-demo.mp4", alt: "The Taskify demo: ticking tasks, adding one, then projects, people, chats and documents" }],
-    headline: "A task manager in Go microservices",
-    line: "A gateway and seven Go services, one database each. The live demo runs on them, in a private workspace of sample data for each visitor.",
+    shots: [{ src: "/projects/taskify-demo.webp", video: "/projects/taskify-demo.mp4", alt: ["The Taskify demo: ticking tasks, adding one, then projects, people, chats and documents", "La démo de Taskify : cocher des tâches, en ajouter une, puis projets, personnes, discussions et documents"] }],
+    headline: ["A task manager in Go microservices", "Un gestionnaire de tâches en microservices Go"],
+    line: ["A gateway and seven Go services, one database each. The live demo runs on them, in a private workspace of sample data for each visitor.", "Une passerelle et sept services Go, une base de données chacun. La démo en ligne tourne dessus, avec un espace privé de données d'exemple pour chaque visiteur."],
     chips: ["Go", "Gin", "Next.js", "PostgreSQL"],
-    links: [{ label: "Live", href: "https://taskify.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/Taskify" }],
+    links: [{ label: "Live", href: "https://taskify.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/taskify" }],
   },
   {
-    tag: "Multi-agent",
+    tag: ["Multi-agent", "Multi-agents"],
     title: "BuyBuddy",
-    host: "langgraph",
-    shots: [{ src: "/projects/buybuddy-demo.webp", video: "/projects/buybuddy-demo.webm", alt: "The app with made-up example prices: the landing page, then offers ranked with the cheapest first" }],
-    headline: "A shopping assistant that compares prices",
-    line: "LangGraph agents handle query understanding, product search and price comparison.",
+    host: "buybuddy.rayyanoumlil.com",
+    shots: [{ src: "/projects/buybuddy-demo.webp", video: "/projects/buybuddy-demo.webm", alt: ["The app with made-up example prices: the landing page, then offers ranked with the cheapest first", "L'app avec des prix d'exemple inventés : la page d'accueil, puis les offres classées de la moins chère à la plus chère"] }],
+    headline: ["A shopping assistant that compares prices", "Un assistant d'achat qui compare les prix"],
+    line: ["LangGraph agents handle query understanding, product search and price comparison.", "Des agents LangGraph comprennent la demande, cherchent les produits et comparent les prix."],
     chips: ["FastAPI", "React", "LangGraph"],
-    links: [{ label: "GitHub", href: "https://github.com/Rayyan-Oumlil/BuyBuddy" }],
+    links: [{ label: "Live", href: "https://buybuddy.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/buybuddy" }],
   },
   {
-    tag: "Computer vision",
+    tag: ["Computer vision", "Vision par ordinateur"],
     title: "Emotion Detection",
     host: "emotion.rayyanoumlil.com",
-    shots: [{ src: "/projects/emotion-demo.webp", video: "/projects/emotion-demo.webm", alt: "A recorded run of the model, with a drawn face standing in for the webcam picture" }, { src: "/projects/emotion-confusion.webp", alt: "Confusion matrix of the emotion classifier on the test set" }],
-    headline: "Real-time emotion detection",
-    line: "A CNN trained on FER2013 classifies seven emotions from a webcam, in a desktop GUI or live in the browser.",
+    shots: [{ src: "/projects/emotion-demo.webp", video: "/projects/emotion-demo.webm", alt: ["A recorded run of the model, with a drawn face standing in for the webcam picture", "Un enregistrement du modèle, avec un visage dessiné à la place de l'image de la webcam"] }, { src: "/projects/emotion-confusion.webp", alt: ["Confusion matrix of the emotion classifier on the test set", "Matrice de confusion du classificateur d'émotions sur le jeu de test"] }],
+    headline: ["Real-time emotion detection", "Détection d'émotions en temps réel"],
+    line: ["A CNN trained on FER2013 classifies seven emotions from a webcam, in a desktop GUI or live in the browser.", "Un CNN entraîné sur FER2013 reconnaît sept émotions par webcam, dans une app de bureau ou en direct dans le navigateur."],
     chips: ["PyTorch", "OpenCV", "FastAPI"],
     links: [{ label: "Live", href: "https://emotion.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/emotion-detection" }],
   },
@@ -149,7 +149,7 @@ const PROJECTS: {
 
 const Projects = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const { lang, t } = useLang();
+  const { lang, t, tr } = useLang();
   const [view, setView] = useState<{ p: number; i: number } | null>(null);
 
   useEffect(() => {
@@ -262,32 +262,32 @@ const Projects = () => {
       <div className="proj-viewport">
         <div className="proj-track">
           {PROJECTS.map((p, i) => (
-            <article className="pcard" key={p.title} tabIndex={0} aria-label={`${p.title}: ${p.headline}`}>
+            <article className="pcard" key={p.title} tabIndex={0} aria-label={`${p.title}: ${tr(p.headline)}`}>
               <div className="pcard-glow" />
               <div className="pcard-top">
                 <span>{String(i + 1).padStart(2, "0")}</span>
-                <span>{p.tag}</span>
+                <span>{tr(p.tag)}</span>
               </div>
               <div className="pmedia">
                 <div className="pmedia-bar"><i /><i /><i /><span>{p.host}</span></div>
-                <button className="pmedia-view" onClick={() => setView({ p: i, i: 0 })} aria-label={`Open ${p.title} screenshots`}>
+                <button className="pmedia-view" onClick={() => setView({ p: i, i: 0 })} aria-label={t(`Open ${p.title} screenshots`, `Ouvrir les captures de ${p.title}`)}>
                   {p.shots[0].video
-                    ? <video src={p.shots[0].video} poster={p.shots[0].src} aria-label={p.shots[0].alt} muted loop playsInline preload="none" />
-                    : <img src={p.shots[0].src} alt={p.shots[0].alt} loading="lazy" decoding="async" width={1400} height={875} />}
+                    ? <video src={p.shots[0].video} poster={p.shots[0].src} aria-label={tr(p.shots[0].alt)} muted loop playsInline preload="none" />
+                    : <img src={p.shots[0].src} alt={tr(p.shots[0].alt)} loading="lazy" decoding="async" width={1400} height={875} />}
                   <span className="pmedia-hint">{p.shots.length > 1 ? `${p.shots.length} ${t("shots", "captures")} ↗` : t("View ↗", "Voir ↗")}</span>
                 </button>
               </div>
-              <h3 className="pcard-headline">{p.headline}</h3>
-              <p className="pcard-line">{p.line}</p>
+              <h3 className="pcard-headline">{tr(p.headline)}</h3>
+              <p className="pcard-line">{tr(p.line)}</p>
               <div className="pcard-chips">
                 {p.chips.map((c) => <span key={c}>{c}</span>)}
               </div>
               <div className="pcard-bottom">
-                {p.proof && <div className="pcard-proof">{p.proof}</div>}
+                {p.proof && <div className="pcard-proof">{tr(p.proof)}</div>}
                 <div className="pcard-title">{p.title}</div>
                 <div className="pcard-links">
                   {p.links.map((l) => (
-                    <a key={l.href} href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>
+                    <a key={l.href} href={l.href} target="_blank" rel="noopener">{l.label === "Live" ? t("Live", "Essayer") : l.label} ↗</a>
                   ))}
                 </div>
               </div>

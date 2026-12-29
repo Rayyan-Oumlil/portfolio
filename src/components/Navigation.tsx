@@ -92,7 +92,7 @@ const Navigation = () => {
         </div>
       </nav>
 
-      <div className="menu" id="site-menu" ref={overlayRef} data-lenis-prevent role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden={!open}>
+      <div className="menu" id="site-menu" ref={overlayRef} data-lenis-prevent role="dialog" aria-modal="true" aria-label={t("Site menu", "Menu du site")} aria-hidden={!open}>
         <ul>
           {NAV_ITEMS.map((it) => (
             <li key={it.id}>
@@ -111,7 +111,7 @@ const Navigation = () => {
         <div className="menu-foot">
           <a href="https://github.com/Rayyan-Oumlil" target="_blank" rel="noopener" tabIndex={open ? 0 : -1}>GitHub ↗</a>
           <a href="https://www.linkedin.com/in/rayyan-oumlil/" target="_blank" rel="noopener" tabIndex={open ? 0 : -1}>LinkedIn ↗</a>
-          <a href="/Rayyan_Oumlil_Resume_EN.pdf" target="_blank" rel="noopener" tabIndex={open ? 0 : -1}>{t("Résumé", "CV")} ↗</a>
+          <a href={t("/Rayyan_Oumlil_Resume_EN.pdf", "/Rayyan_Oumlil_CV_FR.pdf")} target="_blank" rel="noopener" tabIndex={open ? 0 : -1}>{t("Résumé", "CV")} ↗</a>
           <button
             tabIndex={open ? 0 : -1}
             onClick={() => { setOpen(false); setTimeout(() => window.dispatchEvent(new Event("open-cmdk")), 400); }}

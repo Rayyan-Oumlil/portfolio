@@ -12,7 +12,7 @@ const ITEMS = [
 
 /** Thumb-reach navigation, phones only (CSS hides it above 700px). */
 const MobileDock = () => {
-  const { lang } = useLang();
+  const { lang, t } = useLang();
   const [active, setActive] = useState("");
 
   useEffect(() => {
@@ -32,7 +32,7 @@ const MobileDock = () => {
   }, []);
 
   return (
-    <nav className="dock" aria-label="Quick navigation">
+    <nav className="dock" aria-label={t("Quick navigation", "Navigation rapide")}>
       {ITEMS.map((i) => (
         <button key={i.id} className={active === i.id ? "on" : ""} aria-current={active === i.id ? "true" : undefined} onClick={() => { navigator.vibrate?.(8); scrollToId(i.id); }}>
           <i />

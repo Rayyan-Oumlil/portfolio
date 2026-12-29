@@ -102,12 +102,12 @@ function setupScene(THREE: Three, canvas: HTMLCanvasElement): () => void {
     };
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    const clock = new THREE.Clock();
+    const startedAt = performance.now();
     let animId: number;
 
     const animate = () => {
       if (scrollProgress > 0.95 || document.hidden) { animId = requestAnimationFrame(animate); return; }
-      const t = clock.getElapsedTime();
+      const t = (performance.now() - startedAt) / 1000;
       mouse.x += (mouse.tx - mouse.x) * 0.05;
       mouse.y += (mouse.ty - mouse.y) * 0.05;
 

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { LanguageProvider } from "../context/LanguageContext";
+import { LanguageProvider, useLang } from "../context/LanguageContext";
 import Navigation from "../components/Navigation";
 import Hero from "../components/Hero";
 import About from "../components/About";
@@ -14,6 +14,11 @@ import CommandPalette from "../components/CommandPalette";
 import MobileDock from "../components/MobileDock";
 import ScrollProgress from "../components/ScrollProgress";
 import Footer from "../components/Footer";
+
+const SkipLink = () => {
+  const { t } = useLang();
+  return <a className="skip-link" href="#about">{t("Skip to content", "Aller au contenu")}</a>;
+};
 
 const Index = () => {
   useEffect(() => {
@@ -58,7 +63,7 @@ const Index = () => {
         <div className="bg-noise" />
         <div className="vignette" />
 
-        <a className="skip-link" href="#about">Skip to content</a>
+        <SkipLink />
         <Navigation />
 
         <main>

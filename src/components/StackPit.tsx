@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type MatterNS from "matter-js";
+import { useLang, type Pair } from "../context/LanguageContext";
 import { ScrollTrigger, prefersReducedMotion } from "../lib/motion";
 
 export const STACK_GROUPS = [
-  { key: "lang", label: "Languages", tags: ["Python", "Java", "C++", "TypeScript", "JavaScript", "SQL", "Go"] },
-  { key: "back", label: "Backend", tags: ["Spring Boot", "FastAPI", "Node.js", "WebSocket", "Microservices", "GraphQL", "gRPC"] },
-  { key: "front", label: "Frontend", tags: ["React", "Next.js", "Flutter", "Angular"] },
-  { key: "ai", label: "AI / ML", tags: ["PyTorch", "LangChain", "LangGraph", "Google ADK", "Strands Agents", "CrewAI", "AWS Bedrock", "FAISS", "LegalBERT", "scikit-learn"] },
-  { key: "cloud", label: "Cloud / DevOps", tags: ["AWS", "Docker", "Kubernetes", "GitHub Actions", "Argo CD", "CI/CD", "Azure"] },
-  { key: "data", label: "Data", tags: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "DynamoDB", "Supabase"] },
+  { key: "lang", label: ["Languages", "Langages"] as Pair, tags: ["Python", "Java", "C++", "TypeScript", "JavaScript", "SQL", "Go"] },
+  { key: "back", label: ["Backend", "Backend"] as Pair, tags: ["Spring Boot", "FastAPI", "Node.js", "WebSocket", "Microservices", "GraphQL", "gRPC"] },
+  { key: "front", label: ["Frontend", "Frontend"] as Pair, tags: ["React", "Next.js", "Flutter", "Angular"] },
+  { key: "ai", label: ["AI / ML", "IA / ML"] as Pair, tags: ["PyTorch", "LangChain", "LangGraph", "Google ADK", "Strands Agents", "CrewAI", "AWS Bedrock", "FAISS", "LegalBERT", "scikit-learn"] },
+  { key: "cloud", label: ["Cloud / DevOps", "Infonuagique / DevOps"] as Pair, tags: ["AWS", "Docker", "Kubernetes", "GitHub Actions", "Argo CD", "CI/CD", "Azure"] },
+  { key: "data", label: ["Data", "Données"] as Pair, tags: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "DynamoDB", "Supabase"] },
 ];
 
 type Mode = "idle" | "live" | "static";
@@ -20,6 +21,7 @@ type PillBody = MatterNS.Body & { _el: HTMLElement; _w: number; _h: number };
  * light it up. Touch / coarse pointers and reduced-motion get a plain list.
  */
 const StackPit = () => {
+  const { t, tr } = useLang();
   const pitRef = useRef<HTMLDivElement>(null);
   const [focus, setFocus] = useState<string | null>(null);
   const [mode, setMode] = useState<Mode>("idle");
@@ -147,7 +149,7 @@ const StackPit = () => {
 
   return (
     <div className="pit-wrap">
-      <div className="pit-filters" role="group" aria-label="Filter by category">
+      <div className="pit-filters" role="group" aria-label={t("Filter by category", "Filtrer par catégorie")}>
         {STACK_GROUPS.map((g) => (
           <button
             key={g.key}
@@ -156,7 +158,7 @@ const StackPit = () => {
             aria-pressed={focus === g.key}
             onClick={() => setFocus((f) => (mode === "static" ? g.key : f === g.key ? null : g.key))}
           >
-            {g.label}
+            {tr(g.label)}
           </button>
         ))}
       </div>
