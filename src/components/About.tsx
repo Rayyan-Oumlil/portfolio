@@ -78,9 +78,9 @@ const About = () => {
       </div>
       <h2 className="section-title reveal">{t("About me", "À propos")}<em>.</em></h2>
 
-      <p className="about-lead about-lead--solo" ref={leadRef} aria-label={LEAD[lang]}>
+      <p className="about-lead about-lead--solo" ref={leadRef}>
         {lead.map((o, i) => (
-          <span className={"w" + (o.more ? " more" : "")} key={i} aria-hidden="true">{o.w}{" "}</span>
+          <span className={"w" + (o.more ? " more" : "")} key={i}>{o.w}{" "}</span>
         ))}
       </p>
 
