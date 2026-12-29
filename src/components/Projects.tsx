@@ -10,8 +10,7 @@ const PROJECTS: {
   chips: string[];
   proof?: string;
   host: string;
-  shots?: Shot[];
-  art?: "code";
+  shots: Shot[];
   title: string;
   links: { label: string; href: string }[];
 }[] = [
@@ -34,8 +33,8 @@ const PROJECTS: {
   {
     tag: "Generative UI · Solo",
     title: "Keepup",
-    host: "localhost:3210",
-    shots: [
+    host: "keepup.rayyanoumlil.com",
+    shots: [{ src: "/projects/keepup-demo.webp", video: "/projects/keepup-demo.mp4", alt: "Demo: a landing page is described, drawn on screen and then changed part by part" }, 
       { src: "/projects/keepup-studio.webp", alt: "Keepup studio: a generated sales dashboard, the history of changes and the box for the next request" },
       { src: "/projects/keepup-code.webp", alt: "Keepup code view: the React source of the generated screen" },
     ],
@@ -49,7 +48,7 @@ const PROJECTS: {
     tag: "Open source · PyPI",
     title: "agent-jit",
     host: "pypi.org/project/agent-jit-runtime",
-    art: "code",
+    shots: [{ src: "/projects/agent-jit-demo.webp", video: "/projects/agent-jit-demo.mp4", alt: "The toy demo: two runs with the model, a compiled run with no model calls, then fallbacks" }],
     headline: "Compiles LLM agents into code",
     line: "Repeated tool-call traces become guarded Python, with fallback to the agent when something drifts.",
     chips: ["Write-ahead journal", "Blocked 12/12 bad writes"],
@@ -60,7 +59,7 @@ const PROJECTS: {
     tag: "Datathon 2026 · Co-built",
     title: "Smart Finance Hub",
     host: "finance.rayyanoumlil.com",
-    shots: [{ src: "/projects/smartfinancehub-markets.webp", alt: "Markets view: live indices and an S&P 500 heatmap sized by market cap" }],
+    shots: [{ src: "/projects/smartfinancehub-demo.webp", video: "/projects/smartfinancehub-demo.mp4", alt: "The live site: the simulated investing hub and its four tools" }],
     headline: "An AI investor that can't invent numbers",
     line: "An orchestrator plus seven subagents. Every figure comes from tested code, and replies with unsourced numbers are rejected.",
     chips: ["Bedrock Guardrail", "Undoable actions"],
@@ -71,7 +70,7 @@ const PROJECTS: {
     tag: "C++ · Quant",
     title: "RiskEngine-CPP",
     host: "risk.rayyanoumlil.com",
-    shots: [{ src: "/projects/riskengine-dashboard.webp", alt: "Dashboard: Black-Scholes, binomial trees and Monte Carlo cross-checked side by side" }],
+    shots: [{ src: "/projects/riskengine-demo.webp", video: "/projects/riskengine-demo.mp4", alt: "The live pricer: changing the strike and the volatility, then pricing again" }],
     headline: "Options pricing & risk in C++",
     line: "Black-Scholes, binomial and Monte Carlo, with VaR and stress tests on the 2008 and 2020 crashes.",
     chips: ["Greeks", "Race-free under ThreadSanitizer"],
@@ -82,7 +81,7 @@ const PROJECTS: {
     tag: "Mobile · Flutter",
     title: "Quintette",
     host: "ios · android · web",
-    shots: [{ src: "/projects/quintette-screens.webp", alt: "Quintette on a phone: welcome, choosing a time for the week, the invitation to a table and the group chat" }],
+    shots: [{ src: "/projects/quintette-demo.webp", video: "/projects/quintette-demo.mp4", alt: "Demo on a phone: signing up, choosing a time and meeting the table" }, { src: "/projects/quintette-screens.webp", alt: "Quintette on a phone: welcome, choosing a time for the week, the invitation to a table and the group chat" }],
     headline: "Five or six students, one table",
     line: "Weekly matching into small groups at a public place, in French and English. Built, not yet launched.",
     chips: ["Flutter", "Supabase", "PostgreSQL RLS", "FR / EN"],
@@ -92,7 +91,7 @@ const PROJECTS: {
     tag: "Multi-agent",
     title: "CustoFlow",
     host: "custoflow.rayyanoumlil.com",
-    shots: [{ src: "/projects/custoflow-dashboard.webp", alt: "Support dashboard: interactions, satisfaction and the five agents' workloads" }],
+    shots: [{ src: "/projects/custoflow-demo.webp", video: "/projects/custoflow-demo.mp4", alt: "The live site: how a customer message travels through the agents" }, { src: "/projects/custoflow-dashboard.webp", alt: "Support dashboard: interactions, satisfaction and the five agents' workloads" }],
     headline: "Support that answers in seconds",
     line: "Five agents handle routing, memory and ticketing for customer queries.",
     chips: ["Google ADK", "FAISS"],
@@ -116,7 +115,7 @@ const PROJECTS: {
     tag: "Microservices",
     title: "Taskify",
     host: "taskify.rayyanoumlil.com",
-    art: "code",
+    shots: [{ src: "/projects/taskify-demo.webp", video: "/projects/taskify-demo.mp4", alt: "The live app: tasks, projects, chats and documents" }],
     headline: "A task manager in Go microservices",
     line: "Four-plus independent services behind an API gateway, one database per service.",
     chips: ["Go", "Gin", "Next.js", "PostgreSQL"],
@@ -126,7 +125,7 @@ const PROJECTS: {
     tag: "Multi-agent",
     title: "BuyBuddy",
     host: "langgraph",
-    art: "code",
+    shots: [{ src: "/projects/buybuddy-home.webp", alt: "BuyBuddy chat: ask for a product in plain words" }],
     headline: "A shopping assistant that compares prices",
     line: "LangGraph agents handle query understanding, product search and price comparison.",
     chips: ["FastAPI", "React", "LangGraph"],
@@ -136,7 +135,7 @@ const PROJECTS: {
     tag: "Computer vision",
     title: "Emotion Detection",
     host: "emotion.rayyanoumlil.com",
-    shots: [{ src: "/projects/emotion-confusion.webp", alt: "Confusion matrix of the emotion classifier on the test set" }],
+    shots: [{ src: "/projects/emotion-demo.webp", video: "/projects/emotion-demo.mp4", alt: "Demo: the detected emotion follows the face in front of the webcam" }, { src: "/projects/emotion-confusion.webp", alt: "Confusion matrix of the emotion classifier on the test set" }],
     headline: "Real-time emotion detection",
     line: "A CNN trained on FER2013 classifies seven emotions from a webcam, in a desktop GUI or live in the browser.",
     chips: ["PyTorch", "OpenCV", "FastAPI"],
@@ -163,6 +162,18 @@ const Projects = () => {
     root.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
 
     const cleanups: Array<() => void> = [];
+
+    // Clips play only while on screen; with reduced motion the poster stays.
+    const playObs = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        const video = e.target as HTMLVideoElement;
+        if (e.isIntersecting) video.play().catch(() => {});  // autoplay refused: the poster stays
+        else video.pause();
+      }),
+      { threshold: 0.35 }
+    );
+    if (!reduce) root.querySelectorAll("video").forEach((v) => playObs.observe(v));
+    cleanups.push(() => playObs.disconnect());
 
     // Card tilt + cursor spotlight
     if (window.matchMedia("(hover: hover)").matches && !reduce) {
@@ -253,18 +264,14 @@ const Projects = () => {
                 <span>{String(i + 1).padStart(2, "0")}</span>
                 <span>{p.tag}</span>
               </div>
-              <div className={"pmedia" + (p.art ? " is-art" : "")}>
+              <div className="pmedia">
                 <div className="pmedia-bar"><i /><i /><i /><span>{p.host}</span></div>
-                {p.shots ? (
-                  <button className="pmedia-view" onClick={() => setView({ p: i, i: 0 })} aria-label={`Open ${p.title} screenshots`}>
-                    <img src={p.shots[0].src} alt={p.shots[0].alt} loading="lazy" decoding="async" width={1400} height={875} />
-                    <span className="pmedia-hint">{p.shots.length > 1 ? `${p.shots.length} ${t("shots", "captures")} ↗` : t("View ↗", "Voir ↗")}</span>
-                  </button>
-                ) : (
-                  <div className={"pmedia-view art-wrap"} aria-hidden="true">
-                    <div className="art-code"><span>{"{ }"}</span><i /></div>
-                  </div>
-                )}
+                <button className="pmedia-view" onClick={() => setView({ p: i, i: 0 })} aria-label={`Open ${p.title} screenshots`}>
+                  {p.shots[0].video
+                    ? <video src={p.shots[0].video} poster={p.shots[0].src} aria-label={p.shots[0].alt} muted loop playsInline preload="none" />
+                    : <img src={p.shots[0].src} alt={p.shots[0].alt} loading="lazy" decoding="async" width={1400} height={875} />}
+                  <span className="pmedia-hint">{p.shots.length > 1 ? `${p.shots.length} ${t("shots", "captures")} ↗` : t("View ↗", "Voir ↗")}</span>
+                </button>
               </div>
               <h3 className="pcard-headline">{p.headline}</h3>
               <p className="pcard-line">{p.line}</p>
@@ -288,10 +295,10 @@ const Projects = () => {
       <div className="proj-progress"><i /></div>
       </div>
 
-      {view && PROJECTS[view.p].shots && (
+      {view && (
         <ProjectViewer
           title={PROJECTS[view.p].title}
-          shots={PROJECTS[view.p].shots!}
+          shots={PROJECTS[view.p].shots}
           index={view.i}
           onIndex={(i) => setView({ p: view.p, i })}
           onClose={() => setView(null)}

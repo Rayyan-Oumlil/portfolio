@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { gsap, prefersReducedMotion } from "../lib/motion";
 import { pauseScroll } from "../lib/scroll";
 
-export interface Shot { src: string; alt: string }
+export interface Shot { src: string; alt: string; video?: string }
 
 /** Full-screen gallery for a project's screenshots. Esc closes, arrows page. */
 const ProjectViewer = ({
@@ -66,7 +66,9 @@ const ProjectViewer = ({
       </div>
       <div className="pv-stage">
         <div className="pv-frame">
-          <img key={shot.src} src={shot.src} alt={shot.alt} />
+          {shot.video
+            ? <video key={shot.video} src={shot.video} poster={shot.src} aria-label={shot.alt} controls autoPlay muted loop playsInline />
+            : <img key={shot.src} src={shot.src} alt={shot.alt} />}
         </div>
       </div>
       <div className="pv-bottom">
