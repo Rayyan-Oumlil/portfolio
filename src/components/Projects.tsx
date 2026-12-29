@@ -12,11 +12,14 @@ const PROJECTS: {
   host: string;
   shots: Shot[];
   title: string;
+  /** Slug of the project's own page (lib/caseStudies.ts), when it has one. */
+  study?: string;
   links: { label: string; href: string }[];
 }[] = [
   {
     tag: ["B2B · Open source · Solo", "B2B · Open source · Solo"],
     title: "OpenProxyAI",
+    study: "openproxyai",
     host: "openproxyai.com",
     shots: [
       { src: "/projects/openproxyai-console.webp", alt: ["Admin console: the model registry, with data class, regions and retention per model", "Console d'administration : le registre des modèles, avec classe de données, régions et rétention par modèle"] },
@@ -69,10 +72,11 @@ const PROJECTS: {
   {
     tag: ["C++ · Quant", "C++ · Quant"],
     title: "RiskEngine-CPP",
+    study: "risk-engine",
     host: "risk.rayyanoumlil.com",
     shots: [{ src: "/projects/riskengine-demo.webp", video: "/projects/riskengine-demo.mp4", alt: ["The live pricer: raising the volatility, then pricing an American put", "Le calculateur en ligne : hausse de la volatilité, puis prix d'une option de vente américaine"] }],
     headline: ["Options pricing & risk in C++", "Prix d'options et risque en C++"],
-    line: ["Black-Scholes, binomial and Monte Carlo, with VaR and stress tests on the 2008 and 2020 crashes.", "Black-Scholes, arbre binomial et Monte Carlo, avec VaR et tests de résistance sur les krachs de 2008 et 2020."],
+    line: ["Black-Scholes, binomial and Monte Carlo, with VaR, past crashes replayed and a fit to 104 real option prices.", "Black-Scholes, arbre binomial et Monte Carlo, avec VaR, krachs passés rejoués et ajustement à 104 vrais prix d'options."],
     chips: ["Greeks", "Race-free under ThreadSanitizer"],
     proof: ["3.67× speedup on 4 cores", "3,67× plus rapide sur 4 cœurs"],
     links: [{ label: "Live", href: "https://risk.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/risk-engine-cpp" }],
@@ -80,6 +84,7 @@ const PROJECTS: {
   {
     tag: ["Mobile · Flutter", "Mobile · Flutter"],
     title: "Quintette",
+    study: "quintette",
     host: "quintette.rayyanoumlil.com",
     shots: [{ src: "/projects/quintette-demo.webp", video: "/projects/quintette-demo.mp4", alt: ["Demo on a phone: signing up, choosing a time and meeting the table", "Démo sur téléphone : s'inscrire, choisir une heure et rencontrer la table"] }, { src: "/projects/quintette-screens.webp", alt: ["Quintette on a phone: welcome, choosing a time for the week, the invitation to a table and the group chat", "Quintette sur téléphone : accueil, choix d'une heure pour la semaine, invitation à une table et discussion de groupe"] }],
     headline: ["Five or six students, one table", "Cinq ou six étudiants, une table"],
@@ -139,9 +144,10 @@ const PROJECTS: {
     tag: ["Computer vision", "Vision par ordinateur"],
     title: "Emotion Detection",
     host: "emotion.rayyanoumlil.com",
-    shots: [{ src: "/projects/emotion-demo.webp", video: "/projects/emotion-demo.webm", alt: ["A recorded run of the model, with a drawn face standing in for the webcam picture", "Un enregistrement du modèle, avec un visage dessiné à la place de l'image de la webcam"] }, { src: "/projects/emotion-confusion.webp", alt: ["Confusion matrix of the emotion classifier on the test set", "Matrice de confusion du classificateur d'émotions sur le jeu de test"] }],
+    shots: [{ src: "/projects/emotion-demo.webp", video: "/projects/emotion-demo.webm", alt: ["A recorded run of the model, with a drawn face standing in for the webcam picture", "Un enregistrement du modèle, avec un visage dessiné à la place de l'image de la webcam"] }],
     headline: ["Real-time emotion detection", "Détection d'émotions en temps réel"],
     line: ["A CNN trained on FER2013 classifies seven emotions from a webcam, in a desktop GUI or live in the browser.", "Un CNN entraîné sur FER2013 reconnaît sept émotions par webcam, dans une app de bureau ou en direct dans le navigateur."],
+    proof: ["67% right on 7,178 unseen faces", "67 % de bonnes réponses sur 7 178 visages jamais vus"],
     chips: ["PyTorch", "OpenCV", "FastAPI"],
     links: [{ label: "Live", href: "https://emotion.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/emotion-detection" }],
   },
@@ -288,6 +294,7 @@ const Projects = () => {
                 {p.proof && <div className="pcard-proof">{tr(p.proof)}</div>}
                 <div className="pcard-title">{p.title}</div>
                 <div className="pcard-links">
+                  {p.study && <a href={`/work/${p.study}`}>{t("The story", "L'histoire")} →</a>}
                   {p.links.map((l) => (
                     <a key={l.href} href={l.href} target="_blank" rel="noopener">{l.label === "Live" ? t("Live", "Essayer") : l.label} ↗</a>
                   ))}

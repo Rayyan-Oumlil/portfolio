@@ -36,15 +36,16 @@ const LanguageContext = createContext<LanguageContextValue>({
   tr: ([en]) => en,
 });
 
-export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
+/** `title` replaces the home page's title, for pages that have their own. */
+export const LanguageProvider = ({ children, title }: { children: React.ReactNode; title?: string }) => {
   const [lang, setLangState] = useState<Lang>(firstLang);
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = TITLES[lang];
+    document.title = title ?? TITLES[lang];
     // Text length differs between languages, so pinned sections must re-measure.
     const id = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => cancelAnimationFrame(id);
-  }, [lang]);
+  }, [lang, title]);
   const value = useMemo(() => {
     const t = (en: string, fr: string) => (lang === "fr" ? fr : en);
     const setLang = (next: Lang) => {
