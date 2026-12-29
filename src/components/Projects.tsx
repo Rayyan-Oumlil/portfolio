@@ -11,7 +11,7 @@ const PROJECTS: {
   proof?: string;
   host: string;
   shots?: Shot[];
-  art?: "ring" | "code";
+  art?: "code";
   title: string;
   links: { label: string; href: string }[];
 }[] = [
@@ -89,31 +89,6 @@ const PROJECTS: {
     links: [{ label: "GitHub", href: "https://github.com/Rayyan-Oumlil/Quintette" }],
   },
   {
-    tag: "Datathon 2025",
-    title: "ReguAI",
-    host: "localhost:8501",
-    shots: [
-      { src: "/projects/reguai-dashboard.webp", alt: "Portfolio dashboard: S&P 500 market cap by sector" },
-      { src: "/projects/reguai-impact.webp", alt: "Impact analysis: free-cash-flow and risk-premium distributions" },
-    ],
-    headline: "From regulation to portfolio impact",
-    line: "Reads global regulations and scores their effect on S&P 500 firms.",
-    chips: ["RAG", "LegalBERT", "AWS Bedrock"],
-    proof: "PolyFinances Datathon finalist",
-    links: [{ label: "GitHub", href: "https://github.com/Rayyan-Oumlil/ReguAI" }],
-  },
-  {
-    tag: "Hackathon · MILA",
-    title: "CareCircle",
-    host: "6 agents",
-    art: "ring",
-    headline: "Six agents for mental-health first responders",
-    line: "Early detection, assessment and referral for students in distress.",
-    chips: ["CrewAI", "Multi-agent"],
-    proof: "3rd place, Hackathon Santé Numérique",
-    links: [{ label: "GitHub", href: "https://github.com/Rayyan-Oumlil/CareCircle" }],
-  },
-  {
     tag: "Multi-agent",
     title: "CustoFlow",
     host: "custoflow.rayyanoumlil.com",
@@ -166,17 +141,6 @@ const PROJECTS: {
     line: "A CNN trained on FER2013 classifies seven emotions from a webcam, in a desktop GUI or live in the browser.",
     chips: ["PyTorch", "OpenCV", "FastAPI"],
     links: [{ label: "Live", href: "https://emotion.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/EmotionDetectionSystem" }],
-  },
-  {
-    tag: "Hackathon · PolyAI",
-    title: "Oil Price Predictor",
-    host: "finbert · xgboost",
-    art: "code",
-    headline: "Oil price direction from the news",
-    line: "FinBERT sentiment on 10,000+ articles plus time-series features, 68% directional accuracy. Team project.",
-    chips: ["PyTorch", "FinBERT", "XGBoost"],
-    proof: "Top 7 of 150+ teams",
-    links: [{ label: "GitHub (team)", href: "https://github.com/19ndc2/News_Based_Oil_Price_Predictor" }],
   },
 ];
 
@@ -298,9 +262,7 @@ const Projects = () => {
                   </button>
                 ) : (
                   <div className={"pmedia-view art-wrap"} aria-hidden="true">
-                    {p.art === "ring"
-                      ? <div className="art-ring">{[0, 1, 2, 3, 4, 5].map((n) => <b key={n} style={{ "--n": n } as React.CSSProperties} />)}<em>6</em></div>
-                      : <div className="art-code"><span>{"{ }"}</span><i /></div>}
+                    <div className="art-code"><span>{"{ }"}</span><i /></div>
                   </div>
                 )}
               </div>
