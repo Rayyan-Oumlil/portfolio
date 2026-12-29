@@ -121,7 +121,7 @@ const PROJECTS: {
     host: "taskify.rayyanoumlil.com",
     shots: [{ src: "/projects/taskify-demo.webp", video: "/projects/taskify-demo.mp4", alt: "The Taskify demo: ticking tasks, adding one, then projects, people, chats and documents" }],
     headline: "A task manager in Go microservices",
-    line: "A gateway and seven Go services, one database each. The live site is a demo that runs on sample data in your browser.",
+    line: "A gateway and seven Go services, one database each. The live demo runs on them, in a private workspace of sample data for each visitor.",
     chips: ["Go", "Gin", "Next.js", "PostgreSQL"],
     links: [{ label: "Live", href: "https://taskify.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/Taskify" }],
   },
