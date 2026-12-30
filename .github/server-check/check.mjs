@@ -5,8 +5,7 @@ import { pathToFileURL } from "node:url";
 
 const site = (name, url) => ({ name, url });
 
-// Public addresses only. The server page says whether the machine and its own checks are alive;
-// an app that stops on a live server is emailed by the server itself.
+// Public addresses only. The server page says whether the machine is alive and which of its apps run.
 export const TARGETS = [
   { ...site("Server", "https://vps-e2816526.vps.ovh.ca/status.json"), fresh: true },
   site("Portfolio", "https://rayyanoumlil.com"),
@@ -27,30 +26,33 @@ const STALE_AFTER = 10 * 60; // the server writes its status every few seconds
 const CONFIRM_AFTER = 5 * 60 * 1000; // longer than a redeploy
 const LABEL = "server-check";
 
-export async function problem(target, { fetch, now }) {
+/** What is wrong with one address now, as a list: the server page can name several apps. */
+export async function problems(target, { fetch, now }) {
+  const { name, url } = target;
+  const wrong = (why, who = name) => ({ name: who, url, why });
   try {
-    const response = await fetch(target.url, { signal: AbortSignal.timeout(20_000), cache: "no-store" });
-    if (!response.ok) return `answered ${response.status}`;
-    if (!target.fresh) return null;
-    const { checkedAt } = await response.json();
-    if (typeof checkedAt !== "number") return "has no time of last check";
+    const response = await fetch(url, { signal: AbortSignal.timeout(20_000), cache: "no-store" });
+    if (!response.ok) return [wrong(`answered ${response.status}`)];
+    if (!target.fresh) return [];
+    const { checkedAt, apps } = await response.json();
+    if (typeof checkedAt !== "number" || !Array.isArray(apps)) return [wrong("sent an unreadable status")];
     const age = now() - checkedAt;
-    return age > STALE_AFTER ? `stopped updating ${Math.round(age / 60)} minutes ago` : null;
+    if (age > STALE_AFTER) return [wrong(`stopped updating ${Math.round(age / 60)} minutes ago`)];
+    return apps.filter((app) => !app.up).map((app) => wrong("app is stopped on the server", app.id));
   } catch {
-    return "did not answer";
+    return [wrong("did not answer")];
   }
 }
 
-/** The targets that fail twice, five minutes apart. */
+/** What fails twice, five minutes apart. */
 export async function down(targets, env) {
-  const failing = async (list) => {
-    const checked = await Promise.all(list.map(async (target) => ({ ...target, why: await problem(target, env) })));
-    return checked.filter(({ why }) => why);
-  };
+  const failing = async (list) => (await Promise.all(list.map((target) => problems(target, env)))).flat();
   const first = await failing(targets);
   if (!first.length) return [];
   await env.sleep(CONFIRM_AFTER);
-  return failing(first.map(({ why, ...target }) => target));
+  const names = new Set(first.map(({ name }) => name));
+  const urls = new Set(first.map(({ url }) => url));
+  return (await failing(targets.filter(({ url }) => urls.has(url)))).filter(({ name }) => names.has(name));
 }
 
 export function plan(issue, broken) {
@@ -86,7 +88,8 @@ async function main() {
     now: () => Date.now() / 1000,
     sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   });
-  for (const { name, url } of targets) console.log(broken.some((b) => b.url === url) ? "DOWN" : "ok  ", name);
+  console.log(`checked ${targets.length} addresses, ${broken.length} problems`);
+  for (const { name, why } of broken) console.log("DOWN", name, why);
   const [issue] = JSON.parse(gh("issue", "list", "--label", LABEL, "--state", "open", "--json", "number,title"));
   const change = plan(issue ?? null, broken);
   if (change) apply(issue, change, process.env.GITHUB_REPOSITORY_OWNER);

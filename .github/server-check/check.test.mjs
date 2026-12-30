@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { down, plan, problem } from "./check.mjs";
+import { down, plan, problems } from "./check.mjs";
 
 const NOW = 1_800_000_000;
 const site = { name: "Keepup", url: "https://keepup.example" };
@@ -11,19 +11,28 @@ const refused = async () => {
 };
 const env = (fetch, waits = []) => ({ fetch, now: () => NOW, sleep: async (ms) => waits.push(ms) });
 
+const why = async (target, fetch) => (await problems(target, env(fetch))).map((found) => `${found.name} ${found.why}`);
+const status = (apps, age = 60) => answer(200, { checkedAt: NOW - age, apps });
+const app = (id, up) => ({ id, up });
+
 test("a site that answers is fine", async () => {
-  assert.equal(await problem(site, env(answer(200))), null);
+  assert.deepEqual(await why(site, answer(200)), []);
 });
 
 test("an error status and no answer are both problems", async () => {
-  assert.equal(await problem(site, env(answer(503))), "answered 503");
-  assert.equal(await problem(site, env(refused)), "did not answer");
+  assert.deepEqual(await why(site, answer(503)), ["Keepup answered 503"]);
+  assert.deepEqual(await why(site, refused), ["Keepup did not answer"]);
 });
 
 test("the server page must still be updating", async () => {
-  assert.equal(await problem(server, env(answer(200, { checkedAt: NOW - 60 }))), null);
-  assert.equal(await problem(server, env(answer(200, { checkedAt: NOW - 3600 }))), "stopped updating 60 minutes ago");
-  assert.equal(await problem(server, env(answer(200, {}))), "has no time of last check");
+  assert.deepEqual(await why(server, status([app("taskify", true)])), []);
+  assert.deepEqual(await why(server, status([], 3600)), ["Server stopped updating 60 minutes ago"]);
+  assert.deepEqual(await why(server, answer(200, {})), ["Server sent an unreadable status"]);
+});
+
+test("an app the server reports as stopped is named", async () => {
+  const fetch = status([app("keepup", false), app("taskify", true), app("maville", false)]);
+  assert.deepEqual(await why(server, fetch), ["keepup app is stopped on the server", "maville app is stopped on the server"]);
 });
 
 test("one failed request is not an outage", async () => {
@@ -35,10 +44,16 @@ test("one failed request is not an outage", async () => {
 });
 
 test("still failing after the wait is an outage, and a healthy run never waits", async () => {
-  assert.deepEqual(await down([site], env(refused)), [{ ...site, why: "did not answer" }]);
+  assert.deepEqual(await down([site], env(refused)), [{ name: "Keepup", url: site.url, why: "did not answer" }]);
   const waits = [];
   await down([site], env(answer(200), waits));
   assert.deepEqual(waits, []);
+});
+
+test("only what failed both times is reported", async () => {
+  let calls = 0;
+  const moving = () => status(calls++ === 0 ? [app("keepup", false)] : [app("taskify", false)])();
+  assert.deepEqual(await down([server], env(moving)), []);
 });
 
 const broken = [{ ...site, why: "did not answer" }];
