@@ -6,8 +6,8 @@ import { useLang } from "../context/LanguageContext";
 const CTA_FR: Record<string, string> = { Certificate: "Certificat", Badge: "Badge", Award: "Prix" };
 
 /**
- * A stacked deck of credentials. Hover lifts one card and parts the others;
- * a holographic sheen follows the cursor.
+ * A stacked deck of credentials. Hover lifts one card and parts the others; a holographic
+ * sheen follows the cursor. Holding the cursor towards a side glides the deck that way.
  */
 const CertDeck = () => {
   const { t } = useLang();
@@ -67,6 +67,31 @@ const CertDeck = () => {
           card.removeEventListener("focusin", enter);
           card.removeEventListener("mousemove", move);
         });
+      });
+      // The further the cursor is from the middle, the faster; the middle holds still for clicking.
+      let speed = 0;
+      let position = 0;
+      const steer = (e: MouseEvent) => {
+        const r = deck.getBoundingClientRect();
+        const side = ((e.clientX - r.left) / r.width) * 2 - 1;
+        const onCard = (e.target as Element).closest(".ccard"); // not while dragging the scrollbar
+        if (!speed) position = deck.scrollLeft;
+        speed = onCard && Math.abs(side) > 0.3 ? ((side - Math.sign(side) * 0.3) / 0.7) * 6 : 0;
+      };
+      const stop = () => { speed = 0; };
+      // scrollLeft is rounded by the browser, so the exact position is kept here.
+      const glide = () => {
+        if (!speed) return;
+        position = gsap.utils.clamp(0, deck.scrollWidth - deck.clientWidth, position + speed * gsap.ticker.deltaRatio());
+        deck.scrollLeft = position;
+      };
+      gsap.ticker.add(glide);
+      deck.addEventListener("mousemove", steer);
+      deck.addEventListener("mouseleave", stop);
+      cleanups.push(() => {
+        gsap.ticker.remove(glide);
+        deck.removeEventListener("mousemove", steer);
+        deck.removeEventListener("mouseleave", stop);
       });
       deck.addEventListener("mouseleave", rest);
       deck.addEventListener("focusout", rest);
