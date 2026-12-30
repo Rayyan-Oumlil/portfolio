@@ -88,7 +88,7 @@ const PROJECTS: {
     title: "Quintette",
     study: "quintette",
     host: "quintette.rayyanoumlil.com",
-    shots: [{ src: "/projects/quintette-demo.webp", video: "/projects/quintette-demo.mp4", alt: ["Demo on a phone: signing up, choosing a time and meeting the table", "Démo sur téléphone : s'inscrire, choisir une heure et rencontrer la table"] }, { src: "/projects/quintette-screens.webp", alt: ["Quintette on a phone: welcome, choosing a time for the week, the invitation to a table and the group chat", "Quintette sur téléphone : accueil, choix d'une heure pour la semaine, invitation à une table et discussion de groupe"] }],
+    shots: [{ src: "/projects/quintette-demo.webp", video: "/projects/quintette-demo.mp4", alt: ["Demo on a phone: choosing a time, meeting the table and writing in its chat", "Démo sur téléphone : choisir une heure, rencontrer la table et écrire dans sa discussion"] }, { src: "/projects/quintette-screens.webp", alt: ["Quintette on a phone: welcome, choosing a time for the week, the invitation to a table and the group chat", "Quintette sur téléphone : accueil, choix d'une heure pour la semaine, invitation à une table et discussion de groupe"] }],
     headline: ["Five or six students, one table", "Cinq ou six étudiants, une table"],
     line: ["Weekly matching into small groups at a public place, in French and English. Built, not yet launched.", "Chaque semaine, de petits groupes formés autour d'un lieu public, en français et en anglais. Construit, pas encore lancé."],
     chips: ["Flutter", "Supabase", "PostgreSQL RLS", "FR / EN"],
