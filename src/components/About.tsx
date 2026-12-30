@@ -11,7 +11,7 @@ const NOW_CARDS = [
   {
     k: { en: "Building", fr: "Construit" },
     a: "OpenProxyAI · agent-jit",
-    b: { en: "Open-source LLM gateway and agent compiler", fr: "Passerelle LLM et compilateur d'agents open source" },
+    b: { en: "LLM gateway and open-source agent compiler", fr: "Passerelle LLM et compilateur d'agents open source" },
   },
   {
     k: { en: "Studying", fr: "Étudie" },

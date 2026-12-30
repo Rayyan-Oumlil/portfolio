@@ -17,7 +17,7 @@ const PROJECTS: {
   links: { label: string; href: string }[];
 }[] = [
   {
-    tag: ["B2B · Open source · Solo", "B2B · Open source · Solo"],
+    tag: ["B2B · Source-available · Solo", "B2B · Code source disponible · Solo"],
     title: "OpenProxyAI",
     study: "openproxyai",
     host: "openproxyai.com",
@@ -26,8 +26,8 @@ const PROJECTS: {
       { src: "/projects/openproxyai-site.webp", alt: ["openproxyai.com: an in-browser demo that stops a Social Security number before it reaches the model", "openproxyai.com : une démo dans le navigateur qui bloque un numéro de sécurité sociale avant qu'il n'atteigne le modèle"] },
     ],
     headline: ["Enterprise LLM gateway", "Passerelle LLM pour l'entreprise"],
-    line: ["One governed API in front of OpenAI, Anthropic, Azure and Mistral. Built solo and open source.", "Une seule API contrôlée devant OpenAI, Anthropic, Azure et Mistral. Construite en solo, open source."],
-    chips: ["SSO & SCIM", "Team budgets", "Stripe billing", "MCP guardrails"],
+    line: ["One governed API in front of OpenAI, Anthropic, Azure and Mistral. Built solo, source-available.", "Une seule API contrôlée devant OpenAI, Anthropic, Azure et Mistral. Construite en solo, code source disponible."],
+    chips: ["SSO & SCIM", "Team budgets", "Audit trail", "MCP guardrails"],
     links: [
       { label: "Site", href: "https://openproxyai.com" },
       { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/openproxyai" },
@@ -66,8 +66,8 @@ const PROJECTS: {
     host: "finance.rayyanoumlil.com",
     shots: [{ src: "/projects/smartfinancehub-demo.webp", video: "/projects/smartfinancehub-demo.mp4", alt: ["The live site with simulated money: the day's summary, a rule alert, two assets compared, a time machine replay and its shared page", "Le site en ligne avec de l'argent fictif : le résumé du jour, une alerte de règle, deux actifs comparés, une relecture dans le temps et sa page partagée"] }],
     headline: ["An AI investor that can't invent numbers", "Un investisseur IA qui ne peut pas inventer de chiffres"],
-    line: ["An orchestrator plus seven subagents. Every figure comes from tested code, and replies with unsourced numbers are rejected.", "Un orchestrateur et sept sous-agents. Chaque chiffre vient de code testé, et toute réponse avec un chiffre sans source est rejetée."],
-    chips: ["Bedrock Guardrail", "Undoable actions"],
+    line: ["An orchestrator plus eight subagents. Every figure comes from tested code, and replies with unsourced numbers are rejected.", "Un orchestrateur et huit sous-agents. Chaque chiffre vient de code testé, et toute réponse avec un chiffre sans source est rejetée."],
+    chips: ["Claude Agent SDK", "Undoable actions"],
     proof: ["PolyFinances Datathon finalist", "Finaliste du Datathon PolyFinances"],
     links: [{ label: "Live", href: "https://finance.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/datathon2026-smart-finance-hub" }],
   },
@@ -100,9 +100,8 @@ const PROJECTS: {
     host: "custoflow.rayyanoumlil.com",
     shots: [{ src: "/projects/custoflow-demo.webp", video: "/projects/custoflow-demo.mp4", alt: ["The live site with made-up customers: a photo of a damaged parcel, a refund request, the return tracker, staff approval and a suggested reply", "Le site en ligne avec des clients inventés : la photo d'un colis abîmé, une demande de remboursement, le suivi du retour, l'approbation par l'équipe et une réponse proposée"] }, { src: "/projects/custoflow-dashboard.webp", alt: ["Support dashboard: messages handled, open and resolved requests, questions per day and what customers ask about", "Tableau de bord du support : messages traités, demandes ouvertes et résolues, questions par jour et sujets des clients"] }],
     headline: ["Support that answers in seconds", "Un support qui répond en quelques secondes"],
-    line: ["Five agents handle routing, memory and ticketing for customer queries.", "Cinq agents gèrent l'aiguillage, la mémoire et les tickets des demandes clients."],
-    chips: ["Google ADK", "FAISS"],
-    proof: ["80%+ of queries automated", "Plus de 80 % des demandes automatisées"],
+    line: ["Claude agents answer customers, read a photo of a damaged item, track returns and hand over to the team, in English and French.", "Des agents Claude répondent aux clients, lisent la photo d'un article abîmé, suivent les retours et passent la main à l'équipe, en français et en anglais."],
+    chips: ["Claude Agent SDK", "FastAPI", "PostgreSQL"],
     links: [
       { label: "Live", href: "https://custoflow.rayyanoumlil.com" },
       { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/custoflow" },
@@ -138,7 +137,7 @@ const PROJECTS: {
     host: "buybuddy.rayyanoumlil.com",
     shots: [{ src: "/projects/buybuddy-demo.webp", video: "/projects/buybuddy-demo.mp4", alt: ["The app with made-up shops and prices: a search, the offers compared, the price with Quebec tax and two saved offers", "L'app avec des boutiques et des prix inventés : une recherche, les offres comparées, le prix avec les taxes du Québec et deux offres gardées"] }],
     headline: ["A shopping assistant that compares prices", "Un assistant d'achat qui compare les prix"],
-    line: ["LangGraph agents handle query understanding, product search and price comparison.", "Des agents LangGraph comprennent la demande, cherchent les produits et comparent les prix."],
+    line: ["A LangGraph workflow reads the request, searches Google Shopping, has a model drop wrong offers, and puts the cheapest one first.", "Un flux LangGraph lit la demande, cherche sur Google Shopping, fait écarter les mauvaises offres par un modèle et place la moins chère en premier."],
     chips: ["FastAPI", "React", "LangGraph"],
     links: [{ label: "Live", href: "https://buybuddy.rayyanoumlil.com" }, { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/buybuddy" }],
   },

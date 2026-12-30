@@ -33,7 +33,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     results: [
       { figure: ["0 calls", "0 appel"], text: ["reach the provider when a request holds a Social Security number. The block is logged with its reason.", "au fournisseur quand une requête contient un numéro de sécurité sociale. Le blocage est journalisé avec sa raison."] },
-      { figure: ["1,900+", "1 900+"], text: ["backend tests, some of them on a real PostgreSQL to prove the separation.", "tests côté serveur, dont certains sur un vrai PostgreSQL pour prouver la séparation."] },
+      { figure: ["2,800+", "2 800+"], text: ["backend tests, some of them on a real PostgreSQL to prove the separation.", "tests côté serveur, dont certains sur un vrai PostgreSQL pour prouver la séparation."] },
       { figure: ["1 command", "1 commande"], text: ["starts the full demo, with no key and no cost. The same walkthrough runs in the automatic checks.", "lance la démo complète, sans clé ni frais. Le même parcours tourne dans les vérifications automatiques."] },
     ],
     limits: [
