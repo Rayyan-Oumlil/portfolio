@@ -36,6 +36,7 @@ const PROJECTS: {
   {
     tag: ["Generative UI · Solo", "UI générative · Solo"],
     title: "Keepup",
+    study: "keepup",
     host: "keepup.rayyanoumlil.com",
     shots: [{ src: "/projects/keepup-demo.webp", video: "/projects/keepup-demo.mp4", alt: ["Demo: a landing page is described, drawn on screen and then changed part by part", "Démo : une page d'accueil est décrite, dessinée à l'écran, puis modifiée partie par partie"] }, 
       { src: "/projects/keepup-studio.webp", alt: ["Keepup studio: a generated sales dashboard, the history of changes and the box for the next request", "Studio Keepup : un tableau de bord généré, l'historique des changements et la zone pour la prochaine demande"] },
@@ -50,6 +51,7 @@ const PROJECTS: {
   {
     tag: ["Open source · PyPI", "Open source · PyPI"],
     title: "agent-jit",
+    study: "agent-jit",
     host: "pypi.org/project/agent-jit-runtime",
     shots: [{ src: "/projects/agent-jit-demo.webp", video: "/projects/agent-jit-demo.mp4", alt: ["The toy demo: two runs with the model, a compiled run with no model calls, then fallbacks", "La petite démo : deux exécutions avec le modèle, une exécution compilée sans appel au modèle, puis les replis"] }],
     headline: ["Compiles LLM agents into code", "Compile des agents LLM en code"],

@@ -102,6 +102,65 @@ export const CASE_STUDIES: CaseStudy[] = [
       { label: GITHUB, href: "https://github.com/Rayyan-Oumlil/quintette" },
     ],
   },
+  {
+    slug: "keepup",
+    title: "Keepup",
+    headline: ["Say what to change. Only that changes.", "Dites quoi changer. Seul cela change."],
+    media: { src: "/projects/keepup-demo.webp", video: "/projects/keepup-demo.mp4", alt: ["A landing page is described, drawn on screen and changed part by part", "Une page d'accueil est décrite, dessinée à l'écran, puis modifiée partie par partie"] },
+    problem: [
+      "Drawing a screen from a sentence is the easy part. Then you want one button bigger, without the rest of the page being redrawn behind your back. I wanted to point at a part and know that nothing else can change.",
+      "Dessiner un écran à partir d'une phrase est la partie facile. Ensuite, on veut un bouton plus grand, sans que le reste de la page soit redessiné en douce. Je voulais désigner une partie et savoir que rien d'autre ne peut changer.",
+    ],
+    choices: [
+      { what: ["Change only what you point at", "Ne changer que ce qu'on désigne"], why: ["You click a part and say what should be different. A reply that touches anything outside it is refused.", "On clique sur une partie et on dit ce qui doit changer. Une réponse qui touche à autre chose est refusée."] },
+      { what: ["Draw while the model answers", "Dessiner pendant que le modèle répond"], why: ["The screen appears element by element, so you do not wait in front of an empty page.", "L'écran apparaît élément par élément : on n'attend pas devant une page vide."] },
+      { what: ["Never trust the model's HTML", "Ne jamais faire confiance au HTML du modèle"], why: ["The screen is rebuilt from a list of allowed tags, inside an isolated frame that cannot reach the app, the key or the network.", "L'écran est reconstruit à partir d'une liste de balises permises, dans un cadre isolé qui n'atteint ni l'app, ni la clé, ni le réseau."] },
+      { what: ["Free to try, with a counted limit", "Gratuit à essayer, avec une limite comptée"], why: ["No account needed: 20 drawings a day, 100 with one. The database keeps the count, and a drawing that fails is given back.", "Sans compte : 20 dessins par jour, 100 avec un compte. La base tient le compte, et un dessin raté est rendu."] },
+    ],
+    results: [
+      { figure: ["36 of 40", "36 sur 40"], text: ["short change requests landed on what was meant and nowhere else, on a set I had not tuned against.", "courtes demandes de changement ont touché la bonne partie et rien d'autre, sur un lot qui n'avait pas servi aux réglages."] },
+      { figure: ["2.4 s", "2,4 s"], text: ["is the median wait before the first change shows, on the same set.", "d'attente médiane avant que le premier changement apparaisse, sur ce même lot."] },
+      { figure: ["It builds", "Ça compile"], text: ["The React project exported from each of the four demo screens installs, type-checks and builds.", "Le projet React exporté de chacun des quatre écrans de démonstration s'installe, passe la vérification des types et compile."] },
+    ],
+    limits: [
+      "The preview shows layout and style only: it runs no JavaScript, so menus do not open and the exported components have no logic. The times above were measured on my computer, not on the online site.",
+      "L'aperçu montre la mise en page et le style seulement : aucun JavaScript ne s'exécute, donc les menus ne s'ouvrent pas et les composants exportés n'ont pas de logique. Les temps ci-dessus ont été mesurés sur mon ordinateur, pas sur le site en ligne.",
+    ],
+    links: [
+      { label: ["Try it", "Essayer"], href: "https://keepup.rayyanoumlil.com" },
+      { label: GITHUB, href: "https://github.com/Rayyan-Oumlil/keepup" },
+    ],
+  },
+  {
+    slug: "agent-jit",
+    title: "agent-jit",
+    headline: ["When an agent repeats itself, compile it", "Quand un agent se répète, on le compile"],
+    media: { src: "/projects/agent-jit-demo.webp", video: "/projects/agent-jit-demo.mp4", alt: ["A toy demo: two runs with the model, a compiled run with no model calls, then fallbacks", "Une petite démo : deux exécutions avec le modèle, une exécution compilée sans appel au modèle, puis les replis"] },
+    problem: [
+      "An AI agent asks the model what to do at every step, even for the hundredth refund of the day. agent-jit, a Python library, watches which tasks of several steps repeat and turns them into ordinary code that runs them without those questions.",
+      "Un agent IA demande au modèle quoi faire à chaque étape, même au centième remboursement de la journée. agent-jit, une bibliothèque Python, repère les tâches à plusieurs étapes qui se répètent et en fait du code ordinaire, qui les exécute sans ces questions.",
+    ],
+    choices: [
+      { what: ["No model writes the code", "Aucun modèle n'écrit le code"], why: ["The compiler is plain, predictable code, so compiling costs no tokens.", "Le compilateur est un programme ordinaire et prévisible : compiler ne coûte aucun jeton."] },
+      { what: ["Refuse what it cannot trace", "Refuser ce qu'on ne peut pas retracer"], why: ["Each value given to a tool must come from the request, an earlier answer or a constant seen several times. Otherwise nothing is compiled.", "Chaque valeur donnée à un outil doit venir de la demande, d'une réponse précédente ou d'une constante vue plusieurs fois. Sinon, rien n'est compilé."] },
+      { what: ["Guards, then back to the agent", "Des gardes, puis retour à l'agent"], why: ["What held in every successful run is checked while the code runs. If a check fails, the agent takes over and sees what was already done.", "Ce qui était vrai dans chaque exécution réussie est vérifié pendant que le code tourne. Si une vérification échoue, l'agent reprend et voit ce qui a déjà été fait."] },
+      { what: ["Write it down before doing it", "Noter avant de faire"], why: ["Every change is logged before it runs, so it is not repeated in the same run. Tools marked irreversible are never compiled.", "Chaque modification est journalisée avant d'être exécutée, pour ne pas la répéter pendant la même exécution. Les outils marqués irréversibles ne sont jamais compilés."] },
+    ],
+    results: [
+      { figure: ["24% fewer tokens", "24 % de jetons en moins"], text: ["on a test support desk with Claude Haiku, with the same accuracy, 108 of 108. The bill only drops by about 6%.", "sur un service d'aide de test avec Claude Haiku, à précision égale, 108 sur 108. La facture ne baisse que d'environ 6 %."] },
+      { figure: ["12 of 12", "12 sur 12"], text: ["invalid writes were stopped by the guards. With the guards switched off, all 12 went through.", "écritures invalides bloquées par les gardes. Sans les gardes, les 12 sont passées."] },
+      { figure: ["No saving", "Aucune économie"], text: ["on AppWorld, a public test whose tasks do not repeat: nothing was compiled.", "sur AppWorld, un test public dont les tâches ne se répètent pas : rien n'a été compilé."] },
+    ],
+    limits: [
+      "The support desk was built so that requests repeat: it shows what the tool does then, not how often that happens in a real system. It does not guarantee that a write happens exactly once: after a crash, a person has to check.",
+      "Le service d'aide de test a été construit pour que les demandes se répètent : il montre ce que fait l'outil dans ce cas, pas à quelle fréquence cela arrive dans un vrai système. Il ne garantit pas qu'une écriture n'ait lieu qu'une fois : après un plantage, une personne doit vérifier.",
+    ],
+    links: [
+      { label: ["PyPI", "PyPI"], href: "https://pypi.org/project/agent-jit-runtime/" },
+      { label: ["Write-up", "Article"], href: "https://rayyan-oumlil.github.io/agent-jit/blog-post" },
+      { label: GITHUB, href: "https://github.com/Rayyan-Oumlil/agent-jit" },
+    ],
+  },
 ];
 
 export const caseStudyAt = (pathname: string) =>
