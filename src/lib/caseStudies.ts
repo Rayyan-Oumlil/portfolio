@@ -61,7 +61,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     results: [
       { figure: ["0, then 25.6", "0, puis 25,6"], text: ["The simplest risk measure sees no risk in a hedged position. Black Monday, replayed on it, loses 25.6, over five times the 4.6 received.", "La mesure de risque la plus simple ne voit aucun risque dans une position couverte. Le lundi noir, rejoué dessus, perd 25,6, plus de cinq fois les 4,6 reçus."] },
-      { figure: ["372 → 44 ms", "372 → 44 ms"], text: ["to price an American option, with identical results to the last bit.", "pour évaluer une option américaine, avec des résultats identiques au bit près."] },
+      { figure: ["360 → 44 ms", "360 → 44 ms"], text: ["to price an American option, with identical results to the last bit.", "pour évaluer une option américaine, avec des résultats identiques au bit près."] },
       { figure: ["0.6 or 2.4 points", "0,6 ou 2,4 points"], text: ["is how far the Heston model typically is from real prices: close at one year, wrong at two weeks.", "d'écart typique entre le modèle de Heston et les vrais prix : proche à un an, faux à deux semaines."] },
     ],
     limits: [
