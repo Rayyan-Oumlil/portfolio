@@ -1,0 +1,34 @@
+name: Server check
+
+# Runs on GitHub, so it still works when the server is down. GitHub starts scheduled runs late,
+# sometimes by hours, and turns the schedule off after 60 days without a commit.
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+  workflow_dispatch:
+    inputs:
+      test_url:
+        description: "An extra address to check, to test an alert (https://down.invalid)"
+        required: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: server-check
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the server and the websites
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXTRA_URL: ${{ inputs.test_url }}
+        run: node .github/server-check/check.mjs
